@@ -33,9 +33,9 @@ I built this project to dig into the operational reality of the Belgian National
 
 ## 📋 Project Description
 
-This project started from a fictional mission brief: I'm playing the role of a data consultant at **RailPulse**, hired by the Belgian National Railway (SNCB/NMBS) to give them a clear picture of operational performance ahead of winter scheduling — where the bottlenecks are, which hours and platforms are under the most pressure, and how well the network's amenity data (wheelchair access, bike storage) actually holds up when you query it for real.
+This project started from a fictional mission brief: I'm playing the role of a data consultant at **RailPulse**, hired by the Belgian National Railway (SNCB/NMBS) to give them a clear picture of operational performance ahead of winter scheduling: where the bottlenecks are, which hours and platforms are under the most pressure, and how well the network's amenity data (wheelchair access, bike storage) actually holds up when you query it for real.
 
-The project is built entirely on official SNCB/NMBS static GTFS data, ingested into a normalized SQLite database with enforced foreign keys, and analyzed exclusively through raw SQL — `JOIN`, `GROUP BY`, `CASE WHEN`, and `HAVING` — with Python used only for ingestion and orchestration, never for filtering or aggregating the data itself. On top of the five required analytical questions, the project adds a real-time layer (live iRail liveboard polling), a comparative on-time leaderboard across 5 major hubs, and a Streamlit dashboard so the results can be explored interactively rather than only read as static tables.
+The project is built entirely on official SNCB/NMBS static GTFS data, ingested into a normalized SQLite database with enforced foreign keys, and analyzed exclusively through raw SQL (`JOIN`, `GROUP BY`, `CASE WHEN`, and `HAVING`), with Python used only for ingestion and orchestration, never for filtering or aggregating the data itself. On top of the five required analytical questions, the project adds a real-time layer (live iRail liveboard polling), a comparative on-time leaderboard across 5 major hubs, and a Streamlit dashboard so the results can be explored interactively rather than only read as static tables.
 
 ---
 
@@ -106,7 +106,7 @@ railpulse_sql_analysis/
 | `stop_times.stop_id` | `stops.stop_id` | which physical stop/platform |
 | `transfers.from_stop_id` / `to_stop_id` | `stops.stop_id` | transfer connection between two stops |
 | `transfers.from_trip_id` / `to_trip_id` | `trips.trip_id` | transfer connection between two trips |
-| `stops.parent_station` | `stops.stop_id` | a platform points back to its parent station — this is what `02_platform_bottlenecks.sql` uses to resolve Bruxelles-Central's platforms |
+| `stops.parent_station` | `stops.stop_id` | a platform points back to its parent station; this is what `02_platform_bottlenecks.sql` uses to resolve Bruxelles-Central's platforms |
 
 ---
 
@@ -118,7 +118,7 @@ railpulse_sql_analysis/
 run_railpulse.bat
 ```
 
-It chains everything in one go: builds/updates `data/railpulse.db` from the raw GTFS files (`main.py`), runs the full SQL analysis + index benchmarking pipeline (`src/run_all.py`), and launches the Streamlit dashboard at the end — no need to run each step manually.
+It chains everything in one go: builds/updates `data/railpulse.db` from the raw GTFS files (`main.py`), runs the full SQL analysis + index benchmarking pipeline (`src/run_all.py`), and launches the Streamlit dashboard at the end, so no need to run each step manually.
 
 **Manual / step-by-step (any OS):**
 
@@ -151,7 +151,7 @@ streamlit run dashboard.py    # launches the dashboard at http://localhost:8501
 
 **Answer: 10 AM** is the network-wide peak hour.
 
-### 2. Platform bottlenecks — Bruxelles-Central
+### 2. Platform bottlenecks: Bruxelles-Central
 
 *Top 3 busiest platforms at Bruxelles-Central.*
 
@@ -189,16 +189,16 @@ streamlit run dashboard.py    # launches the dashboard at http://localhost:8501
 
 | route_id | route_short_name | route_long_name | total_trips | wheelchair_ratio | wheelchair_pct | bikes_ratio | bikes_pct |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gr:nmbssncb:506 | IC | Anvers-Central — Charleroi-Central | 3,081 | 0/3,081 | 0.0 | 3,081/3,081 | 100.0 |
-| gr:nmbssncb:1022 | S2 | Louvain — Braine-le-Comte | 2,674 | 0/2,674 | 0.0 | 2,674/2,674 | 100.0 |
-| gr:nmbssncb:559 | IC | Eupen — Ostende | 2,210 | 0/2,210 | 0.0 | 2,210/2,210 | 100.0 |
-| gr:nmbssncb:772 | S10 | Termonde — Alost | 1,782 | 0/1,782 | 0.0 | 1,782/1,782 | 100.0 |
-| gr:nmbssncb:794 | IC | Brussels Airport-Zaventem — Gand-Saint-Pierre | 1,734 | 0/1,734 | 0.0 | 1,734/1,734 | 100.0 |
-| gr:nmbssncb:135 | IC | Anvers-Central — Hasselt | 1,649 | 0/1,649 | 0.0 | 1,649/1,649 | 100.0 |
-| gr:nmbssncb:910 | IC | Liège-Guillemins — Knokke | 1,577 | 0/1,577 | 0.0 | 1,577/1,577 | 100.0 |
-| gr:nmbssncb:1030 | IC | Brussels Airport-Zaventem — Mons | 1,569 | 0/1,569 | 0.0 | 1,569/1,569 | 100.0 |
-| gr:nmbssncb:163 | IC | Luxembourg (LU) — Bruxelles-Midi | 1,435 | 0/1,435 | 0.0 | 1,435/1,435 | 100.0 |
-| gr:nmbssncb:151 | IC | Bruxelles-Midi — Anvers-Central | 1,398 | 0/1,398 | 0.0 | 1,398/1,398 | 100.0 |
+| gr:nmbssncb:506 | IC | Anvers-Central → Charleroi-Central | 3,081 | 0/3,081 | 0.0 | 3,081/3,081 | 100.0 |
+| gr:nmbssncb:1022 | S2 | Louvain → Braine-le-Comte | 2,674 | 0/2,674 | 0.0 | 2,674/2,674 | 100.0 |
+| gr:nmbssncb:559 | IC | Eupen → Ostende | 2,210 | 0/2,210 | 0.0 | 2,210/2,210 | 100.0 |
+| gr:nmbssncb:772 | S10 | Termonde → Alost | 1,782 | 0/1,782 | 0.0 | 1,782/1,782 | 100.0 |
+| gr:nmbssncb:794 | IC | Brussels Airport-Zaventem → Gand-Saint-Pierre | 1,734 | 0/1,734 | 0.0 | 1,734/1,734 | 100.0 |
+| gr:nmbssncb:135 | IC | Anvers-Central → Hasselt | 1,649 | 0/1,649 | 0.0 | 1,649/1,649 | 100.0 |
+| gr:nmbssncb:910 | IC | Liège-Guillemins → Knokke | 1,577 | 0/1,577 | 0.0 | 1,577/1,577 | 100.0 |
+| gr:nmbssncb:1030 | IC | Brussels Airport-Zaventem → Mons | 1,569 | 0/1,569 | 0.0 | 1,569/1,569 | 100.0 |
+| gr:nmbssncb:163 | IC | Luxembourg (LU) → Bruxelles-Midi | 1,435 | 0/1,435 | 0.0 | 1,435/1,435 | 100.0 |
+| gr:nmbssncb:151 | IC | Bruxelles-Midi → Anvers-Central | 1,398 | 0/1,398 | 0.0 | 1,398/1,398 | 100.0 |
 
 **Conclusion:** While major rail corridors show complete bike transport compatibility, the total absence of wheelchair accessibility data reflects a severe reporting gap rather than actual service availability.
 
@@ -218,7 +218,7 @@ streamlit run dashboard.py    # launches the dashboard at http://localhost:8501
 | BUS   |      11,758 |              0 |   0.0% |
 | TRAIN |     123,051 |        123,051 | 100.0% |
 
-**Conclusion:** The 8.72% of network-wide trips with `bikes_allowed` left blank are entirely attributable to bus replacement services (0% allow bikes), not to train lines — every genuine rail trip in the feed accepts bikes without exception. Wheelchair accessibility, by contrast, is completely unreported: `wheelchair_accessible` is blank for 100% of trips in the feed, which is a data-availability gap in SNCB's GTFS export rather than a real accessibility finding.
+**Conclusion:** The 8.72% of network-wide trips with `bikes_allowed` left blank are entirely attributable to bus replacement services (0% allow bikes), not to train lines: every genuine rail trip in the feed accepts bikes without exception. Wheelchair accessibility, by contrast, is completely unreported: `wheelchair_accessible` is blank for 100% of trips in the feed, which is a data-availability gap in SNCB's GTFS export rather than a real accessibility finding.
 
 ---
 
@@ -265,7 +265,7 @@ The morning peak occurs around **10:00 AM**, which is consistent with the SQL an
 
 ### Live Stream Integration 
 
-`src/live_ingest.py` polls the real-time iRail liveboard API for 5 major hubs (Brussel-Centraal, Antwerpen-Centraal, Gent-Sint-Pieters, Liège-Guillemins, Charleroi-Central) and appends each pull to a `live_departures` table — never overwriting previous data, so a genuine historical timeline builds up over repeated runs. Each row is tagged with a `pulled_at` timestamp. Running it once via `run_railpulse.bat --live` (or manually with `python src/live_ingest.py`) captures a single snapshot;
+`src/live_ingest.py` polls the real-time iRail liveboard API for 5 major hubs (Brussel-Centraal, Antwerpen-Centraal, Gent-Sint-Pieters, Liège-Guillemins, Charleroi-Central) and appends each pull to a `live_departures` table, never overwriting previous data, so a genuine historical timeline builds up over repeated runs. Each row is tagged with a `pulled_at` timestamp. Running it once via `run_railpulse.bat --live` (or manually with `python src/live_ingest.py`) captures a single snapshot;
 scheduling it to run repeatedly (e.g. via Windows Task Scheduler or cron) is what turns it into real delay-pattern history rather than a one-off sample. This live data is what feeds the Network Leaderboard below.
 
 ### Network Leaderboard
@@ -282,7 +282,7 @@ Ranks the 5 monitored hubs by on-time performance, using live departures collect
 
 ![Network Leaderboard](docs/network_leaderboard.png)
 
-**Conclusion:** On-time performance stays strong across all five hubs, with average delays under a minute everywhere. Charleroi-Central again shows a perfect 100% on-time rate, but with only 85 recorded departures it remains the smallest sample of the five, so this figure should be read as indicative rather than definitive. Liège-Guillemins is the standout with a larger sample (124 departures) and still 99.19% on-time. Antwerpen-Centraal has the highest average delay (46.8s) despite a solid 96.23% on-time rate — consistent with the earlier snapshot, suggesting a small number of longer outlier delays rather than systematic lateness. Brussel-Centraal, now with 327 departures — its largest sample yet — gives the most statistically reliable estimate of the five, holding at 93.88% on-time. As more snapshots accumulate via `live_ingest.py`, these rankings are stabilizing but should still be treated as a growing dataset rather than a final verdict; a longer recurring collection (cron/Task Scheduler over several days) would sharpen the comparison further.
+**Conclusion:** On-time performance stays strong across all five hubs, with average delays under a minute everywhere. Charleroi-Central again shows a perfect 100% on-time rate, but with only 85 recorded departures it remains the smallest sample of the five, so this figure should be read as indicative rather than definitive. Liège-Guillemins is the standout with a larger sample (124 departures) and still 99.19% on-time. Antwerpen-Centraal has the highest average delay (46.8s) despite a solid 96.23% on-time rate, consistent with the earlier snapshot, suggesting a small number of longer outlier delays rather than systematic lateness. Brussel-Centraal, now with 327 departures (its largest sample yet), gives the most statistically reliable estimate of the five, holding at 93.88% on-time. As more snapshots accumulate via `live_ingest.py`, these rankings are stabilizing but should still be treated as a growing dataset rather than a final verdict; a longer recurring collection (cron/Task Scheduler over several days) would sharpen the comparison further.
 
 ---
 
@@ -290,16 +290,16 @@ Ranks the 5 monitored hubs by on-time performance, using live departures collect
 
 - **Language:** Python 3.10+, standard library only (`sqlite3`, `pathlib`) for the core ingestion/analysis pipeline; `requests` and `matplotlib` additionally for the nice-to-have features; `streamlit` for the dashboard.
 - **Database:** SQLite 3.
-- **Analysis:** raw SQL (`JOIN`, `GROUP BY`, `CASE WHEN`, `HAVING`). No pandas in the analytical layer — the point of the exercise is SQL fluency.
+- **Analysis:** raw SQL (`JOIN`, `GROUP BY`, `CASE WHEN`, `HAVING`). No pandas in the analytical layer: the point of the exercise is SQL fluency.
 
 ---
 
 ## ✅ Conclusion
 
 This project set out to give SNCB a clear, queryable picture of network operations ahead of winter scheduling, and the five required questions are all answered end-to-end with plain SQL against a normalized SQLite database built from the official GTFS static feed. The network-wide peak is **10 AM**, **Platform 3** is Bruxelles-Central's busiest, **Anvers-Central** is the top morning destination, **97.5%** of services turn out to be irregular or single-day operations rather than daily commuter patterns, and
-— once the wheelchair data-availability gap is properly accounted for — every genuine rail trip in the feed has full `bikes_allowed` coverage.
+once the wheelchair data-availability gap is properly accounted for, every genuine rail trip in the feed has full `bikes_allowed` coverage.
 
-Two nice-to-have extensions were implemented and validated with real, reproducible output rather than left as stubs: live ingestion pulled actual iRail liveboard snapshots for 5 major hubs, and the resulting on-time leaderboard now reflects 843 aggregated departures across those hubs (Charleroi-Central 100.00%, Liège-Guillemins 99.19%, Antwerpen-Centraal 96.23%, Gent-Sint-Pieters 94.59%, Brussel-Centraal 93.88%) — figures that will keep sharpening as more snapshots accumulate over time.
+Two nice-to-have extensions were implemented and validated with real, reproducible output rather than left as stubs: live ingestion pulled actual iRail liveboard snapshots for 5 major hubs, and the resulting on-time leaderboard now reflects 843 aggregated departures across those hubs (Charleroi-Central 100.00%, Liège-Guillemins 99.19%, Antwerpen-Centraal 96.23%, Gent-Sint-Pieters 94.59%, Brussel-Centraal 93.88%), figures that will keep sharpening as more snapshots accumulate over time.
 
 Finally, the project was extended with a Streamlit operational dashboard that turns the SQL analyses into interactive visualizations, making the
 results easier to explore and validate without writing a single query by hand.
@@ -331,10 +331,10 @@ This was a 4-day BeCode bootcamp learning challenge, deadline **24/07/2026, 5:00
 
 ## 🙋 Personal Situation
 
-Building RailPulse taught me a lot about turning a messy public data source into something genuinely queryable — designing a normalized schema from raw GTFS files and enforcing real foreign keys was a unique challenge. The toughest hurdles were spending extra time finding the right trick or logic to solve questions 4 and 5, and pulling live samples for 5 hubs. I implemented the task scheduler at the very end, so the data hasn't been running long yet. If I were to extend this project further, I would optimize it and add automated tests for the SQL outputs so that schema or data changes are caught immediately rather than during a manual review.
+Building RailPulse taught me a lot about turning a messy public data source into something genuinely queryable: designing a normalized schema from raw GTFS files and enforcing real foreign keys was a unique challenge. The toughest hurdles were spending extra time finding the right trick or logic to solve questions 4 and 5, and pulling live samples for 5 hubs. I implemented the task scheduler at the very end, so the data hasn't been running long yet. If I were to extend this project further, I would optimize it and add automated tests for the SQL outputs so that schema or data changes are caught immediately rather than during a manual review.
 
 ---
 
 ## 📝 Author
 
-Siegried Camus — BeCode: AI & Data Science Bootcamp.
+Siegried Camus, BeCode: AI & Data Science Bootcamp.
